@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>待辦清單</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="todo-card" aria-labelledby="page-title">
+        <header class="card-header">
+          <p class="eyebrow">慢慢來，一件一件完成</p>
+          <h1 id="page-title">待辦清單</h1>
+          <p class="subtitle">把想做的事記下來，讓今天更有方向。</p>
+        </header>
+
+        <form class="todo-form" id="todo-form">
+          <label class="visually-hidden" for="todo-input">新增待辦事項</label>
+          <input
+            id="todo-input"
+            name="todo"
+            type="text"
+            placeholder="接下來想完成什麼？"
+            autocomplete="off"
+            maxlength="200"
+          >
+          <button class="add-button" type="submit">新增</button>
+        </form>
+
+        <p class="message" id="message" role="alert" aria-live="polite"></p>
+
+        <ul class="todo-list" id="todo-list" aria-label="待辦事項"></ul>
+
+        <footer class="card-footer">
+          <span id="remaining-count" aria-live="polite">未完成：0 項</span>
+          <span class="footer-note">每一步都算數</span>
+        </footer>
+      </section>
+      <p class="page-note">今日也辛苦了，記得給自己一點休息時間。</p>
+    </main>
+  </body>
+</html>
