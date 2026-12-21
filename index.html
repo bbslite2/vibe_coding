@@ -6,6 +6,17 @@
     <meta name="theme-color" content="#f5f7fb">
     <title>待辦清單</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%E2%9C%85%3C/text%3E%3C/svg%3E">
+    <script>
+      // 在畫面繪製前先套用主題，避免重新整理時閃一下淺色畫面
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("vibe-coding-theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
@@ -13,8 +24,16 @@
     <main class="page">
       <section class="todo-card" aria-labelledby="page-title">
         <header class="card-header">
-          <p class="eyebrow">慢慢來，一件一件完成</p>
-          <h1 id="page-title">待辦清單</h1>
+          <div class="header-row">
+            <div class="header-title">
+              <p class="eyebrow">慢慢來，一件一件完成</p>
+              <h1 id="page-title">待辦清單</h1>
+            </div>
+            <button class="theme-toggle" id="theme-toggle" type="button">
+              <span id="theme-icon" aria-hidden="true">🌙</span>
+              <span id="theme-label">深色模式</span>
+            </button>
+          </div>
           <p class="subtitle">把想做的事記下來，讓今天更有方向。</p>
         </header>
 
@@ -30,6 +49,12 @@
           >
           <button class="add-button" type="submit">新增</button>
         </form>
+
+        <div class="filter-group" id="filter-group" role="group" aria-label="篩選待辦事項">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">未完成</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">已完成</button>
+        </div>
 
         <p class="message" id="message" role="alert" aria-live="polite"></p>
 

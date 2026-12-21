@@ -10,8 +10,46 @@
   --color-danger: #d66b78;
   --color-danger-hover: #bd5361;
   --color-completed: #a7adbb;
+  --color-input-bg: #fbfcfe;
+  --color-placeholder: #a7afbd;
+  --color-item-bg: #ffffff;
+  --color-danger-bg: #fff1f2;
+  --color-footer-note: #aab1bf;
+  --color-page-note: #9aa2b2;
+  --color-card-border: rgb(255 255 255 / 85%);
+  --color-glow: rgb(222 228 255 / 62%);
+  --color-focus-ring: rgb(102 120 232 / 14%);
+  --color-add-text: #ffffff;
+  --color-filter-active-text: #ffffff;
   --shadow-card: 0 18px 55px rgb(42 56 94 / 9%), 0 2px 8px rgb(42 56 94 / 4%);
   --radius-card: 22px;
+}
+
+/* 深色模式：只覆寫變數，其餘樣式沿用同一套 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #12151f;
+  --color-card: #1b2030;
+  --color-text: #e6e9f2;
+  --color-muted: #9aa3b8;
+  --color-primary: #8a99f5;
+  --color-primary-hover: #a1aeff;
+  --color-border: #2c3347;
+  --color-danger: #ef8a96;
+  --color-danger-hover: #ff9fa9;
+  --color-completed: #6b7389;
+  --color-input-bg: #151927;
+  --color-placeholder: #6b7389;
+  --color-item-bg: #222839;
+  --color-danger-bg: #3a2530;
+  --color-footer-note: #7d869b;
+  --color-page-note: #7d869b;
+  --color-card-border: rgb(255 255 255 / 6%);
+  --color-glow: rgb(70 82 150 / 35%);
+  --color-focus-ring: rgb(138 153 245 / 28%);
+  --color-add-text: #12151f;
+  --color-filter-active-text: #12151f;
+  --shadow-card: 0 18px 55px rgb(0 0 0 / 45%), 0 2px 8px rgb(0 0 0 / 30%);
 }
 
 * {
@@ -23,7 +61,7 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 50% 0%, rgb(222 228 255 / 62%), transparent 48%),
+    radial-gradient(ellipse at 50% 0%, var(--color-glow), transparent 48%),
     var(--color-page);
   color: var(--color-text);
   font-family: "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -51,7 +89,7 @@ button {
 .todo-card {
   width: min(100%, 520px);
   padding: 38px 38px 24px;
-  border: 1px solid rgb(255 255 255 / 85%);
+  border: 1px solid var(--color-card-border);
   border-radius: var(--radius-card);
   background: var(--color-card);
   box-shadow: var(--shadow-card);
@@ -75,6 +113,61 @@ h1 {
   letter-spacing: 0.02em;
 }
 
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-input-bg);
+  color: var(--color-text);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-primary);
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.filter-button {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.filter-button:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+/* 目前選中的篩選：實心主色 */
+.filter-button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-filter-active-text);
+  font-weight: 700;
+}
+
 .subtitle {
   margin: 10px 0 0;
   color: var(--color-muted);
@@ -94,18 +187,18 @@ h1 {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   outline: none;
-  background: #fbfcfe;
+  background: var(--color-input-bg);
   color: var(--color-text);
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .todo-form input::placeholder {
-  color: #a7afbd;
+  color: var(--color-placeholder);
 }
 
 .todo-form input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgb(102 120 232 / 14%);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .add-button {
@@ -114,7 +207,7 @@ h1 {
   border: 0;
   border-radius: 12px;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-add-text);
   font-weight: 700;
   transition: background-color 160ms ease, transform 160ms ease;
 }
@@ -154,7 +247,7 @@ h1 {
   padding: 10px 12px;
   border: 1px solid var(--color-border);
   border-radius: 13px;
-  background: #fff;
+  background: var(--color-item-bg);
   animation: appear 180ms ease-out;
 }
 
@@ -199,7 +292,7 @@ h1 {
 }
 
 .delete-button:hover {
-  background: #fff1f2;
+  background: var(--color-danger-bg);
   color: var(--color-danger-hover);
 }
 
@@ -222,12 +315,12 @@ h1 {
 }
 
 .footer-note {
-  color: #aab1bf;
+  color: var(--color-footer-note);
 }
 
 .page-note {
   margin: 19px 0 0;
-  color: #9aa2b2;
+  color: var(--color-page-note);
   font-size: 0.82rem;
   text-align: center;
 }
