@@ -1,0 +1,28 @@
+schema: spec-driven
+
+context: |
+  語言：繁體中文
+  所有產出物內容必須使用繁體中文撰寫。
+  除了技術專有名詞、組件名稱、變數 ID、路徑或 kebab-case 標識符
+  （例如 product-listing）應保持原樣外，
+  所有描述性文字與標題均需使用繁體中文。
+
+  技術棧：
+  - 核心框架：Vue 3 (Composition API)
+  - 建置工具：Vite
+  - 語言：TypeScript
+  - 狀態管理：Pinia
+  - 路由：Vue Router
+  - 樣式：Vanilla CSS，使用 CSS Variables 管理設計標記 (Tokens)
+
+  架構慣例：
+  - 組件拆分：依功能分為 layout (佈局)、common (通用組件)、home (首頁特定)、collection (產品系列)
+  - 資料流：所有產品資料透過 Pinia Store (stores/product.ts) 集中管理與過濾
+  - 效能：路由使用 Lazy Loading，組件偏好按需加載
+
+rules:
+  proposal:
+    - 提案內容保持精簡
+    - 必須說明不在範圍內的項目
+  tasks:
+    - 每個任務拆成最多 2 小時可完成的大小

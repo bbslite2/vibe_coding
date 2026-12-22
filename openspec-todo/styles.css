@@ -1,0 +1,94 @@
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #4f46e5;
+  --primary-text: #ffffff;
+  --danger: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Microsoft JhengHei", sans-serif;
+}
+
+.app {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 24px;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+h1 { margin: 0 0 16px; font-size: 1.5rem; }
+
+.todo-form { display: flex; gap: 8px; }
+.todo-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--card);
+  color: var(--text);
+}
+button {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.todo-form button { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+
+.message { min-height: 1.2em; margin: 6px 0; color: var(--danger); font-size: 0.9rem; }
+
+.filters { display: flex; gap: 8px; margin-bottom: 12px; }
+.filter.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+
+.todo-list { list-style: none; margin: 0; padding: 0; }
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.todo-item .text { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: text; }
+.todo-item.completed .text { text-decoration: line-through; color: var(--muted); }
+.todo-item .edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  font-size: 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+}
+.delete-btn { color: var(--danger); padding: 6px 10px; }
+.empty { padding: 16px 0; text-align: center; color: var(--muted); }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.link-btn { border: none; background: none; color: var(--muted); text-decoration: underline; padding: 4px; }
+
+@media (max-width: 480px) {
+  .app { margin: 0; border-radius: 0; border: none; min-height: 100vh; }
+}

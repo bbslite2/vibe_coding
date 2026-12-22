@@ -1,0 +1,5 @@
+AI 開發助手入門 Workshop
+https://atai-lin.github.io/VibeCodingWorkshop/
+
+OpenSpec 入門 Workshop
+https://atai-lin.github.io/VibeCodingWorkshop/openspec-workshop/0
