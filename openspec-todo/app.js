@@ -164,4 +164,42 @@ clearBtn.addEventListener('click', () => {
   update();
 });
 
+// 主題：儲存鍵與判斷順序（已保存選擇 → 系統設定）必須與 index.html <head> 內嵌 script 一致
+const THEME_KEY = 'openspec-todo-theme';
+const themeToggle = document.getElementById('theme-toggle');
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+// 套用主題並同步按鈕：可見文字顯示點擊後會切換到的主題，aria-label 帶出目前主題
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  themeToggle.textContent = theme === 'dark' ? '淺色' : '深色';
+  themeToggle.setAttribute('aria-label', '切換主題，目前為' + (theme === 'dark' ? '深色' : '淺色'));
+}
+
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch (err) {
+    // 無法保存時仍保留本次切換
+  }
+});
+
+// 未手動選擇時跟隨系統設定；已選擇則忽略
+darkQuery.addEventListener('change', (e) => {
+  if (getSavedTheme()) return;
+  applyTheme(e.matches ? 'dark' : 'light');
+});
+
+applyTheme(getSavedTheme() || (darkQuery.matches ? 'dark' : 'light'));
 renderTodos();

@@ -5,11 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>待辦清單</title>
   <link rel="icon" href="data:,">
+  <script>
+    // 在樣式載入前決定主題，避免重整時閃白。
+    // 儲存鍵與判斷順序（已保存選擇 → 系統設定）必須與 app.js 的主題邏輯一致。
+    (function () {
+      let theme = null;
+      try {
+        const saved = localStorage.getItem('openspec-todo-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (err) {
+        theme = null;
+      }
+      if (!theme) {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
-    <h1>待辦清單</h1>
+    <header class="app-header">
+      <h1>待辦清單</h1>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切換主題，目前為淺色">深色</button>
+    </header>
 
     <form id="todo-form" class="todo-form">
       <input id="todo-input" type="text" placeholder="要做什麼？" maxlength="200" autocomplete="off" aria-label="新增待辦">

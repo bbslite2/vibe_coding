@@ -9,6 +9,19 @@
   --danger: #dc2626;
 }
 
+/* 深色主題：只覆寫同名變數，其餘規則共用 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #374151;
+  --primary: #818cf8;
+  --primary-text: #111827;
+  --danger: #f87171;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -27,7 +40,15 @@ body {
   border: 1px solid var(--border);
 }
 
-h1 { margin: 0 0 16px; font-size: 1.5rem; }
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+h1 { margin: 0; font-size: 1.5rem; }
+.theme-toggle { flex-shrink: 0; white-space: nowrap; }
 
 .todo-form { display: flex; gap: 8px; }
 .todo-form input {
@@ -40,6 +61,7 @@ h1 { margin: 0 0 16px; font-size: 1.5rem; }
   background: var(--card);
   color: var(--text);
 }
+.todo-form input::placeholder { color: var(--muted); opacity: 1; }
 button {
   padding: 10px 14px;
   border: 1px solid var(--border);
