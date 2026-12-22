@@ -1,0 +1,16 @@
+schema: spec-driven
+
+context: |
+  語言：繁體中文（台灣）。所有產出物都用繁體中文撰寫，
+  但技術名詞（HTML、CSS、localStorage）、程式碼、檔名維持英文。
+
+  專案：單頁「待辦清單」網頁。
+  技術：只用 HTML、CSS、原生 JavaScript；不使用框架、套件或 CDN，不建立 package.json。
+  檔案：index.html、styles.css、app.js。顏色一律使用 :root 裡的 CSS 變數。
+
+rules:
+  specs:
+    - 每個需求至少要有一個 GIVEN/WHEN/THEN 情境
+    - 只描述使用者看得到的行為，不寫函式或變數名稱
+  tasks:
+    - 每個任務要小到 10 分鐘內能完成
