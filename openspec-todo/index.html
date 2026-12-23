@@ -7,16 +7,17 @@
   <link rel="icon" href="data:,">
   <script>
     // 在樣式載入前決定主題，避免重整時閃白。
-    // 儲存鍵與判斷順序（已保存選擇 → 系統設定）必須與 app.js 的主題邏輯一致。
+    // 儲存鍵與判斷規則（偏好 light / dark / system，無值或不認得一律視為 system）必須與 app.js 的主題邏輯一致。
     (function () {
-      let theme = null;
+      let preference = 'system';
       try {
         const saved = localStorage.getItem('openspec-todo-theme');
-        if (saved === 'light' || saved === 'dark') theme = saved;
+        if (saved === 'light' || saved === 'dark') preference = saved;
       } catch (err) {
-        theme = null;
+        preference = 'system';
       }
-      if (!theme) {
+      let theme = preference;
+      if (preference === 'system') {
         theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       document.documentElement.setAttribute('data-theme', theme);
@@ -28,11 +29,19 @@
   <main class="app">
     <header class="app-header">
       <h1>待辦清單</h1>
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切換主題，目前為淺色">深色</button>
+      <fieldset id="theme-options" class="theme-options">
+        <legend>主題</legend>
+        <label><input type="radio" name="theme" value="light">淺色</label>
+        <label><input type="radio" name="theme" value="dark">深色</label>
+        <label><input type="radio" name="theme" value="system">跟隨系統</label>
+      </fieldset>
     </header>
+
+    <section id="reminders" class="reminders" aria-label="到期提醒" aria-live="polite" hidden></section>
 
     <form id="todo-form" class="todo-form">
       <input id="todo-input" type="text" placeholder="要做什麼？" maxlength="200" autocomplete="off" aria-label="新增待辦">
+      <input id="todo-date" class="date-input" type="date" aria-label="到期日期（選填）">
       <button type="submit">新增</button>
     </form>
     <p id="message" class="message" role="alert"></p>

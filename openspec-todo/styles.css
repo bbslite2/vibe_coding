@@ -48,11 +48,38 @@ body {
   margin-bottom: 16px;
 }
 h1 { margin: 0; font-size: 1.5rem; }
-.theme-toggle { flex-shrink: 0; white-space: nowrap; }
+/* 主題三選項：原生 radio 群組，窄螢幕可換行 */
+.theme-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.theme-options legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.theme-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.theme-options input { accent-color: var(--primary); margin: 0; }
 
-.todo-form { display: flex; gap: 8px; }
+.todo-form { display: flex; flex-wrap: wrap; gap: 8px; }
 .todo-form input {
-  flex: 1;
+  flex: 1 1 12rem;
   min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--border);
@@ -86,10 +113,38 @@ button {
   padding: 10px 0;
   border-bottom: 1px solid var(--border);
 }
-.todo-item .text { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: text; }
+.todo-form .date-input { flex: 0 1 auto; }
+.item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.todo-item .text { overflow-wrap: anywhere; cursor: text; }
+.todo-note { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.todo-due { color: var(--muted); font-size: 0.8rem; }
+.date-btn { padding: 6px 10px; }
+.date-editor { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.date-editor input, .reminder input {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.date-editor button, .reminder button { padding: 6px 10px; }
+
+.reminders { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.reminders[hidden] { display: none; }
+.reminder {
+  padding: 12px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.reminder-title { margin: 0 0 8px; overflow-wrap: anywhere; }
+.reminder-note { width: 100%; margin-bottom: 8px; }
+.reminder-actions, .reminder-resched { display: flex; flex-wrap: wrap; gap: 6px; }
+.reminder-actions[hidden], .reminder-resched[hidden] { display: none; }
 .todo-item.completed .text { text-decoration: line-through; color: var(--muted); }
 .todo-item .edit-input {
-  flex: 1;
+  width: 100%;
   min-width: 0;
   padding: 6px 8px;
   font-size: 1rem;
